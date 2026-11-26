@@ -168,6 +168,7 @@ const FormScreen = (props) => {
               <button onClick={submitHandler} className={styles.button}>
                   אביה, צרי איתי קשר
               </button>
+              <p className={styles.areas}>תחומי פעילות: יהודה, שומרון ובנימין</p>
           </form>
       </div>
   </>

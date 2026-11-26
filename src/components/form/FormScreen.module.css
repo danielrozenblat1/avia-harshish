@@ -147,3 +147,14 @@
     width: 80%;
   }
 }
+
+.areas {
+  width: 100%;
+  margin: 18px 0 0;
+  direction: rtl;
+  text-align: center;
+  font-family: "AssistantR";
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #666;
+}

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import TextTransition, { presets } from 'react-text-transition';
 import IconTextComponent from "../components/can/Can";
 import styles from "./ForthScreen.module.css";
 import withyou from "../Icons/wired-outline-1030-service-alt-hover-pinch.json";
@@ -30,9 +29,24 @@ const ForthScreen = () => {
         <div className={styles.container}>
             <div className={styles.introSection}>
                 <div className={styles.introBox}>
-                    <TextTransition springConfig={presets.wobbly} inline>
-                        <span>{INTRO_TEXTS[index % INTRO_TEXTS.length]}</span>
-                    </TextTransition>
+                    <div className={styles.rotator} aria-live="polite">
+                        {INTRO_TEXTS.map((text, i) => {
+                            const active = index % INTRO_TEXTS.length;
+                            const leaving = (index + INTRO_TEXTS.length - 1) % INTRO_TEXTS.length;
+                            const state = i === active
+                                ? styles.rotatorActive
+                                : (index > 0 && i === leaving ? styles.rotatorLeaving : '');
+                            return (
+                                <span
+                                    key={text}
+                                    className={`${styles.rotatorItem} ${state}`}
+                                    aria-hidden={i !== active}
+                                >
+                                    {text}
+                                </span>
+                            );
+                        })}
+                    </div>
                 </div>
             </div>
             

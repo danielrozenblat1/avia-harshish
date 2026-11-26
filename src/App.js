@@ -41,15 +41,14 @@ function App() {
   return <>
   <NavBarNew/>
   <FirstScreen scrolled={scrolled}/>
+  <Recommends/>
+  <div className={forthStyles.title}>בואו נדבר</div>
+  <FormScreen/>
   <ForthScreen/>
 
   <PlayerColumns/>
   <AboutMe/>
   <Timeline/>
-
-  <Recommends/>
-  <div className={forthStyles.title}>בואו נדבר</div>
-  <FormScreen/>
   <ThirdScreen/>
   <SecondScreen/>
   <FloatingWhatsAppButton />
